@@ -7,6 +7,9 @@ function not_empty(s=""){
 	if(s===null||s===undefined) return false;
 	return s.replace(" ","").replace(/　|\s|\r|\n|\r\n/g,"")!=="";
 }
+function is_email(a=""){
+	return /^([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})$/.test(a);
+}
 
 /**
  * テンプレート複製後に1回実行する初期化処理
@@ -50,6 +53,9 @@ function saveFormData(formData) {
 
 		if (!not_empty(name) || !not_empty(email) || !not_empty(message)) {
 			throw new Error('必須項目が入力されていません。');
+		}
+		if (!is_email(email)){
+			throw new Error("メールアドレスの形式が正しくありません。");
 		}
 
 		sheet.appendRow([submittedAt, name, email, category, message]);
