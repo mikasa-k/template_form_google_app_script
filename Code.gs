@@ -118,10 +118,12 @@ function notifyAdmin_(submittedAt, data, sheetUrl, sheetName) {
 		`スプレッドシート: ${sheetUrl}`,
 	].join('\n');
 
-	MailApp.sendEmail({
-		to: CONFIG.ADMIN_EMAIL,
-		subject: subject,
-		body: body,
-	});
+	try{
+		MailApp.sendEmail({
+			to: CONFIG.ADMIN_EMAIL,
+			subject: subject,
+			body: body,
+		});
+	} catch {}
 }
 
