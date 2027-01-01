@@ -42,3 +42,21 @@ function getResolvedSheetName_(date) {
 	return `${CONFIG.SHEET_NAME}${CONFIG.FISCAL_YEAR_SEPARATOR}${fy}${CONFIG.FISCAL_YEAR_SUFFIX}`;
 }
 
+
+/**
+ * 設定に応じたスプレッドシートを取得する
+ * @return {GoogleAppsScript.Spreadsheet.Spreadsheet}
+ */
+function getTargetSpreadsheet_() {
+	if (CONFIG.SPREADSHEET_ID) {
+		return SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+	}
+	const ss = SpreadsheetApp.getActiveSpreadsheet();
+	if (!ss) {
+		throw new Error(
+			'CONFIG.SPREADSHEET_ID が未設定です。スタンドアロンGASの場合はスプレッドシートIDを指定してください。'
+		);
+	}
+	return ss;
+}
+
