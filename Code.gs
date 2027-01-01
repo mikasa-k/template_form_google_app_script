@@ -52,7 +52,7 @@ function saveFormData(formData) {
 		const message = String((formData && formData.message) || '').trim();
 
 		if (!not_empty(name) || !not_empty(email) || !not_empty(message)) {
-			throw new Error('必須項目が入力されていません。');
+			throw new Error('名前、メールアドレス、または本文が入力されていません。');
 		}
 		if (!is_email(email)){
 			throw new Error("メールアドレスの形式が正しくありません。");
