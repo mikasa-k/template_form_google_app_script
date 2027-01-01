@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+	font-family: system-ui, -apple-system, sans-serif;
+	max-width: 560px;
+	margin: 40px auto;
+	padding: 0 16px;
+	color: #222;
+}
+.field { margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+input, select, textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	font-size: 15px;
+}
+button {
+	padding: 12px 20px;
+	font-size: 15px;
+	font-weight: 600;
+	border: none;
+	border-radius: 8px;
+	background: #1a73e8;
+	color: #fff;
+	cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+#status { margin-top: 16px; font-weight: 600; }
+.ok { color: #0f766e; }
+.err { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>お問い合わせフォーム</h1>
+
+<form id="contactForm">
+	<div class="field">
+		<label for="name">お名前 *</label>
+		<input id="name" name="name" type="text">
+	</div>
+
+	<div class="field">
+		<label for="email">メールアドレス *</label>
+		<input id="email" name="email" type="email">
+	</div>
+
+	<div class="field">
+		<label for="category">お問い合わせ種別</label>
+		<select id="category" name="category">
+			<option value="バグ報告">バグ報告</option>
+			<option value="誤字脱字">誤字脱字</option>
+			<option value="その他">その他</option>
+		</select>
+	</div>
+
+	<div class="field">
+		<label for="message">お問い合わせ内容 *</label>
+		<textarea id="message" name="message" rows="5"></textarea>
+	</div>
+
+	<button id="submitBtn" type="submit">送信する</button>
+	<div id="status" role="status"></div>
+</form>
+<script>
+const form = document.getElementById('contactForm');
+const btn = document.getElementById('submitBtn');
+const statusEl = document.getElementById('status');
+
+form.addEventListener('submit', (e) => {
+	e.preventDefault();
+	btn.disabled = true;
+	statusEl.className = '';
+	statusEl.textContent = '送信中...';
+
+	const payload = {
+		name: form.name.value,
+		email: form.email.value,
+		category: form.category.value,
+		message: form.message.value
+	};
+
+	google.script.run
+		.withSuccessHandler((res) => {
+			statusEl.className = 'ok';
+			statusEl.textContent = res.message;
+			form.reset();
+			btn.disabled = false;
+		})
+		.withFailureHandler((err) => {
+			statusEl.className = 'err';
+			statusEl.textContent = '送信に失敗しました: ' + err.message;
+			btn.disabled = false;
+		})
+		.saveFormData(payload);
+});
+</script>
+</body>
+</html>
